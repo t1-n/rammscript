@@ -3,21 +3,44 @@ loadstring(game:HttpGet("https://raw.githubusercontent.com/unrexl/Scripts/refs/h
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
 
-local rebirthButton = player.PlayerGui
+local mainGUIs = player:WaitForChild("PlayerGui")
     :WaitForChild("MainGUIs")
+
+local rebirthButton = mainGUIs
     :WaitForChild("Rebirth")
     :WaitForChild("Buttons")
     :WaitForChild("RebirthButton")
 
+local equipBestButton = mainGUIs
+    :WaitForChild("Inventory")
+    :WaitForChild("AutoSellBar")
+    :WaitForChild("EquipBestButton")
+
 local enabled = true
 
-while enabled do
-    if rebirthButton.Visible and rebirthButton.Active then
-        firesignal(rebirthButton.Activated)
-        task.wait(2) -- Avoid repeated clicks
-    else
-        task.wait(1)
+task.spawn(function()
+    while enabled do
+        if rebirthButton.Parent
+            and rebirthButton.Visible
+            and rebirthButton.Active then
+
+            firesignal(rebirthButton.Activated)
+            task.wait(2)
+        else
+            task.wait(1)
+        end
     end
-end
+end)
 
+task.spawn(function()
+    while enabled do
+        if equipBestButton.Parent
+            and equipBestButton.Visible
+            and equipBestButton.Active then
 
+            firesignal(equipBestButton.Activated)
+        end
+
+        task.wait(5)
+    end
+end)
